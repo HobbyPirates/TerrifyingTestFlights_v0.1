@@ -1,0 +1,69 @@
+[gd_scene load_steps=7 format=3 uid="uid://n8j6i1t6efiu"]
+
+[ext_resource type="Script" uid="uid://b12fixqlm6qlt" path="res://Scripts/elec_hazard.gd" id="1_2as72"]
+[ext_resource type="Texture2D" uid="uid://1s4mrhs81gg0" path="res://Arts/thunderclouds.png" id="1_wp88f"]
+[ext_resource type="Script" uid="uid://cxxvq71kr14ki" path="res://Scripts/destructor_2d.gd" id="2_0x0hx"]
+[ext_resource type="PackedScene" uid="uid://b7grm7wyymscy" path="res://Scenes/spawnable.tscn" id="3_pvxsi"]
+[ext_resource type="Texture2D" uid="uid://c24pcaamw2l6s" path="res://Arts/thundercloudsRot.png" id="4_40a66"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wp88f"]
+size = Vector2(42, 108)
+
+[node name="ElecHazard" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1_2as72")
+
+[node name="Destructor2D" type="Area2D" parent="."]
+script = ExtResource("2_0x0hx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Destructor2D"]
+position = Vector2(-1, 4)
+shape = SubResource("RectangleShape2D_wp88f")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_wp88f")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Sprite2D"]
+z_index = -1
+position = Vector2(0, -25)
+amount = 16
+lifetime = 0.4
+explosiveness = 0.15
+randomness = 0.03
+local_coords = true
+emission_shape = 1
+emission_sphere_radius = 20.0
+initial_velocity_max = 15.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color = Color(0.564706, 1, 1, 1)
+hue_variation_min = -0.1
+hue_variation_max = 0.21
+
+[node name="Sprite2DRot" type="Sprite2D" parent="."]
+texture = ExtResource("4_40a66")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Sprite2DRot"]
+z_index = -1
+amount = 24
+lifetime = 0.4
+explosiveness = 0.7
+randomness = 0.15
+local_coords = true
+emission_shape = 1
+emission_sphere_radius = 45.0
+gravity = Vector2(0, 50)
+initial_velocity_min = 1.0
+initial_velocity_max = 15.0
+angular_velocity_max = 5.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color = Color(0.564706, 1, 1, 1)
+hue_variation_min = -0.1
+hue_variation_max = 0.21
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(-1, 4)
+scale = Vector2(2.1, 5.4)
+
+[node name="Spawnable" parent="." instance=ExtResource("3_pvxsi")]

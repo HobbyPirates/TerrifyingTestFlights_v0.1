@@ -1,0 +1,189 @@
+[gd_scene load_steps=10 format=3 uid="uid://bbaa1xab2qb2l"]
+
+[ext_resource type="FontFile" uid="uid://cyuto0e5ypysx" path="res://CherryBombOne-Regular.ttf" id="1_0gua7"]
+[ext_resource type="Script" uid="uid://nivbyf1pxt0e" path="res://Scripts/game_over_screen.gd" id="1_y8man"]
+[ext_resource type="PackedScene" uid="uid://desjdanxbagkl" path="res://Scenes/leaderboard_entry.tscn" id="2_kk8k2"]
+[ext_resource type="Texture2D" uid="uid://caty8o8owwokc" path="res://Arts/Diamond.png" id="4_kk8k2"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_jb6in"]
+font = ExtResource("1_0gua7")
+font_size = 32
+font_color = Color(0, 0.529412, 1, 0.988235)
+outline_size = 3
+outline_color = Color(0.10748, 0.10748, 0.10748, 1)
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(1, 2)
+
+[sub_resource type="LabelSettings" id="LabelSettings_0gua7"]
+font = ExtResource("1_0gua7")
+font_size = 70
+font_color = Color(0.690196, 0.827451, 1, 0.988235)
+outline_size = 3
+outline_color = Color(0.10748, 0.10748, 0.10748, 1)
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(1, 2)
+
+[sub_resource type="LabelSettings" id="LabelSettings_y8man"]
+font = ExtResource("1_0gua7")
+font_size = 32
+font_color = Color(0, 0.529412, 1, 0.988235)
+outline_size = 3
+outline_color = Color(0.10748, 0.10748, 0.10748, 1)
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(1, 2)
+
+[sub_resource type="LabelSettings" id="LabelSettings_kk8k2"]
+font = ExtResource("1_0gua7")
+font_size = 42
+font_color = Color(0.688351, 0.826394, 1, 0.988235)
+outline_size = 3
+outline_color = Color(0, 0, 0, 1)
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(1, 2)
+
+[sub_resource type="LabelSettings" id="LabelSettings_e5yba"]
+font = ExtResource("1_0gua7")
+font_size = 48
+font_color = Color(0, 0.529412, 1, 0.988235)
+outline_size = 3
+outline_color = Color(0.10748, 0.10748, 0.10748, 1)
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(1, 2)
+
+[node name="GameOverScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_y8man")
+leaderboard_entry_scene = ExtResource("2_kk8k2")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer"]
+layout_mode = 2
+text = "You flew"
+label_settings = SubResource("LabelSettings_jb6in")
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="distance" type="Label" parent="HBoxContainer/VBoxContainer"]
+layout_mode = 2
+text = "0M"
+label_settings = SubResource("LabelSettings_0gua7")
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "And Collected"
+label_settings = SubResource("LabelSettings_y8man")
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="gems" type="Label" parent="HBoxContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "0"
+label_settings = SubResource("LabelSettings_kk8k2")
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+texture = ExtResource("4_kk8k2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 128
+theme_override_constants/margin_bottom = 32
+
+[node name="highscore" type="VBoxContainer" parent="HBoxContainer/MarginContainer"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 48
+
+[node name="Label" type="Label" parent="HBoxContainer/MarginContainer/highscore"]
+layout_mode = 2
+text = "NEW HIGHSCORE!"
+label_settings = SubResource("LabelSettings_e5yba")
+horizontal_alignment = 1
+
+[node name="leaderboard_name" type="LineEdit" parent="HBoxContainer/MarginContainer/highscore"]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_fonts/font = ExtResource("1_0gua7")
+theme_override_font_sizes/font_size = 48
+placeholder_text = "Your Name"
+alignment = 1
+max_length = 16
+
+[node name="continue_butt" type="Button" parent="HBoxContainer/MarginContainer/highscore"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_0gua7")
+theme_override_font_sizes/font_size = 48
+text = "Continue"
+
+[node name="leaderboard" type="VBoxContainer" parent="HBoxContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="TabContainer" type="TabContainer" parent="HBoxContainer/MarginContainer/leaderboard"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("1_0gua7")
+theme_override_font_sizes/font_size = 40
+current_tab = 0
+
+[node name="LEADERBOARD" type="Control" parent="HBoxContainer/MarginContainer/leaderboard/TabContainer"]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/MarginContainer/leaderboard/TabContainer/LEADERBOARD"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/MarginContainer/leaderboard/TabContainer/LEADERBOARD/MarginContainer"]
+layout_mode = 2
+
+[node name="home_butt" type="Button" parent="HBoxContainer/MarginContainer/leaderboard"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_0gua7")
+theme_override_font_sizes/font_size = 32
+text = "HOME"
+
+[node name="restart_butt" type="Button" parent="HBoxContainer/MarginContainer/leaderboard"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_0gua7")
+theme_override_font_sizes/font_size = 32
+text = "RESTART"

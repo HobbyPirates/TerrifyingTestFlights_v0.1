@@ -1,0 +1,110 @@
+[gd_scene load_steps=13 format=3 uid="uid://de46xccd4dxpo"]
+
+[ext_resource type="Script" uid="uid://cxxvq71kr14ki" path="res://Scripts/destructor_2d.gd" id="1_qjvfl"]
+[ext_resource type="Script" uid="uid://d1kv8rwiydwm4" path="res://Scripts/birds.gd" id="1_wxbqy"]
+[ext_resource type="PackedScene" uid="uid://b7grm7wyymscy" path="res://Scenes/spawnable.tscn" id="2_f178x"]
+[ext_resource type="Texture2D" uid="uid://da0bp6reeyqnw" path="res://Arts/bird1.png" id="2_xccdp"]
+[ext_resource type="Texture2D" uid="uid://d1o1et3npj1g8" path="res://Arts/bird2.png" id="3_l3jlk"]
+[ext_resource type="Texture2D" uid="uid://d1py755xnmdxn" path="res://Arts/WarningSymbol.png" id="4_kmyp8"]
+[ext_resource type="Texture2D" uid="uid://c410efbm86djt" path="res://Arts/WarningSymbolLoow.png" id="5_p5eyq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_f178x"]
+radius = 27.0185
+
+[sub_resource type="Animation" id="Animation_wxbqy"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_xccdp")]
+}
+
+[sub_resource type="Animation" id="Animation_p5eyq"]
+resource_name = "bird_flap"
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.250487),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("2_xccdp"), ExtResource("3_l3jlk")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_l3jlk"]
+_data = {
+&"RESET": SubResource("Animation_wxbqy"),
+&"bird_flap": SubResource("Animation_p5eyq")
+}
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_p5eyq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_kmyp8")
+}],
+"loop": true,
+"name": &"warning_high",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_p5eyq")
+}],
+"loop": true,
+"name": &"warning_low",
+"speed": 12.0
+}]
+
+[node name="Birds" type="Node2D"]
+script = ExtResource("1_wxbqy")
+
+[node name="Destructor2D" type="Area2D" parent="."]
+position = Vector2(147.5, 0.5)
+script = ExtResource("1_qjvfl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Destructor2D"]
+position = Vector2(-74.5, 0.5)
+shape = SubResource("CircleShape2D_f178x")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(75, -9.53674e-07)
+scale = Vector2(0.23, 0.23)
+texture = ExtResource("2_xccdp")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Sprite2D"]
+libraries = {
+&"": SubResource("AnimationLibrary_l3jlk")
+}
+autoplay = "bird_flap"
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(72.25, 3.5)
+scale = Vector2(2.575, 3.5)
+
+[node name="Spawnable" parent="." instance=ExtResource("2_f178x")]
+position = Vector2(147.5, 0.5)
+
+[node name="warning_sprite" type="AnimatedSprite2D" parent="."]
+position = Vector2(-240.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_p5eyq")
+animation = &"warning_high"
+autoplay = "warning_low"
+
+[node name="warning_timer" type="Timer" parent="."]
+
+[node name="BirdAudioPlayer" type="AudioStreamPlayer2D" parent="."]
+bus = &"Music"

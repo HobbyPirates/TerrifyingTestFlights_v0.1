@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://do1xjneqbjgcd"]
+
+[ext_resource type="Script" uid="uid://d0y5j0ntlmuyd" path="res://Scripts/reset.gd" id="1_pldob"]
+
+[node name="Reset" type="Node"]
+script = ExtResource("1_pldob")

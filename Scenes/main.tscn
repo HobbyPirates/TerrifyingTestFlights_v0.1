@@ -1,0 +1,53 @@
+[gd_scene load_steps=14 format=3 uid="uid://bidxg5bim06oa"]
+
+[ext_resource type="PackedScene" uid="uid://do1xjneqbjgcd" path="res://Scenes/reset.tscn" id="1_fdnlq"]
+[ext_resource type="PackedScene" uid="uid://hrvek5qp4xwj" path="res://Scenes/parallax_background.tscn" id="1_jjgbg"]
+[ext_resource type="PackedScene" uid="uid://cyh24ky0kcbcw" path="res://Scenes/start_screen.tscn" id="2_8gbba"]
+[ext_resource type="PackedScene" uid="uid://0afeee8se83b" path="res://Scenes/player.tscn" id="2_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://c0shf06q2etdb" path="res://Scenes/hud.tscn" id="3_21xkr"]
+[ext_resource type="PackedScene" uid="uid://bbaa1xab2qb2l" path="res://Scenes/game_over_screen.tscn" id="4_6bp64"]
+[ext_resource type="PackedScene" uid="uid://dmkhfex6o6wdb" path="res://Scenes/thunder_spawner.tscn" id="4_kry3j"]
+[ext_resource type="PackedScene" uid="uid://n8j6i1t6efiu" path="res://Scenes/elec_hazard.tscn" id="5_21xkr"]
+[ext_resource type="PackedScene" uid="uid://87dfuxwvuu6f" path="res://Scenes/pause_menu.tscn" id="5_344ge"]
+[ext_resource type="Script" uid="uid://by54a7lf5a7iv" path="res://Scripts/birds_spawner.gd" id="9_ynf5e"]
+[ext_resource type="PackedScene" uid="uid://de46xccd4dxpo" path="res://Scenes/birds.tscn" id="10_hptm8"]
+[ext_resource type="Script" uid="uid://do70k4bu3fir5" path="res://Scripts/gem_spawner.gd" id="11_d1ilt"]
+[ext_resource type="PackedScene" uid="uid://dkt2uqay8kvkr" path="res://Scenes/gems.tscn" id="12_6iyac"]
+
+[node name="Main" type="Node2D"]
+
+[node name="ParallaxBackground" parent="." instance=ExtResource("1_jjgbg")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="StartScreen" parent="CanvasLayer" instance=ExtResource("2_8gbba")]
+
+[node name="HUD" parent="CanvasLayer" instance=ExtResource("3_21xkr")]
+visible = false
+
+[node name="GameOverScreen" parent="CanvasLayer" instance=ExtResource("4_6bp64")]
+visible = false
+
+[node name="PauseMenu" parent="CanvasLayer" instance=ExtResource("5_344ge")]
+visible = false
+
+[node name="Player" parent="." instance=ExtResource("2_bo1nx")]
+position = Vector2(155, 550)
+
+[node name="ThunderSpawner" parent="." instance=ExtResource("4_kry3j")]
+node_scene = ExtResource("5_21xkr")
+interval_min = 2.0
+interval_max = 6.0
+
+[node name="BirdsSpawner" type="Node2D" parent="." node_paths=PackedStringArray("target_node")]
+script = ExtResource("9_ynf5e")
+node_scene = ExtResource("10_hptm8")
+interval_min = 3.0
+interval_max = 6.0
+target_node = NodePath("../Player")
+
+[node name="GemSpawner" type="Node2D" parent="."]
+script = ExtResource("11_d1ilt")
+node_scene = ExtResource("12_6iyac")
+
+[node name="Reset" parent="." instance=ExtResource("1_fdnlq")]

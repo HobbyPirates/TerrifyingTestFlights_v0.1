@@ -1,0 +1,47 @@
+[gd_scene load_steps=6 format=3 uid="uid://dkt2uqay8kvkr"]
+
+[ext_resource type="Texture2D" uid="uid://caty8o8owwokc" path="res://Arts/Diamond.png" id="1_1vp1u"]
+[ext_resource type="Script" uid="uid://cycc6a43fi7j7" path="res://Scripts/gem.gd" id="1_sddl8"]
+[ext_resource type="PackedScene" uid="uid://b7grm7wyymscy" path="res://Scenes/spawnable.tscn" id="2_1my28"]
+[ext_resource type="Script" uid="uid://clkx142o1depq" path="res://Scripts/collectable_2d.gd" id="2_mxvxx"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sddl8"]
+radius = 26.0192
+
+[node name="Gem" type="Node2D"]
+script = ExtResource("1_sddl8")
+
+[node name="Collectable2D" type="Area2D" parent="."]
+script = ExtResource("2_mxvxx")
+identifier = "gem"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collectable2D"]
+shape = SubResource("CircleShape2D_sddl8")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("1_1vp1u")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Sprite2D"]
+amount = 16
+lifetime = 0.7
+explosiveness = 0.2
+randomness = 0.2
+lifetime_randomness = 0.4
+local_coords = true
+emission_shape = 1
+emission_sphere_radius = 25.0
+direction = Vector2(0, -1)
+spread = 75.0
+gravity = Vector2(0, 25)
+initial_velocity_max = 35.0
+angular_velocity_max = 5.0
+scale_amount_min = 2.5
+scale_amount_max = 5.0
+color = Color(0.830165, 0.857027, 0.915799, 1)
+hue_variation_min = -0.25
+hue_variation_max = 0.3
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+
+[node name="Spawnable" parent="." instance=ExtResource("2_1my28")]

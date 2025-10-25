@@ -1,0 +1,121 @@
+[gd_scene load_steps=17 format=3 uid="uid://0afeee8se83b"]
+
+[ext_resource type="Script" uid="uid://cnho1r02n5cp3" path="res://Scripts/player.gd" id="1_cvnsp"]
+[ext_resource type="Texture2D" uid="uid://dn307uypju0nv" path="res://Arts/FlappyPeg1.png" id="3_x3wgy"]
+[ext_resource type="Texture2D" uid="uid://cjj2kvx0l02ip" path="res://Arts/FlappyPeg2.png" id="4_3smsa"]
+[ext_resource type="Texture2D" uid="uid://by2ylfa0t30dj" path="res://Arts/FlappyPeg3.png" id="5_8erm5"]
+[ext_resource type="Texture2D" uid="uid://b4w1yxsosg1dt" path="res://Arts/FlappyPeg4.png" id="6_f1ek2"]
+[ext_resource type="Script" uid="uid://b4wsofe2oeb2x" path="res://Scripts/destructable_2d.gd" id="7_3smsa"]
+[ext_resource type="Script" uid="uid://fbyvnecvygvf" path="res://Scripts/collector_2d.gd" id="7_8erm5"]
+[ext_resource type="AudioStream" uid="uid://cd7nh800salx5" path="res://Audio/Damaged.wav" id="7_f1ek2"]
+[ext_resource type="AudioStream" uid="uid://cyps38eago5aa" path="res://Audio/FlapSound.wav" id="8_8erm5"]
+[ext_resource type="AudioStream" uid="uid://bpykv677cbm71" path="res://Audio/PickupGem3.wav" id="10_tx1dd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v0iea"]
+size = Vector2(49, 48)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_cvnsp"]
+lifetime_randomness = 0.25
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 5.35
+direction = Vector3(-1, 0, 0)
+initial_velocity_max = 65.0
+gravity = Vector3(0, 98, 0)
+scale_max = 6.0
+color = Color(1, 0.443684, 0.375095, 1)
+hue_variation_min = -1.0
+hue_variation_max = 1.0
+
+[sub_resource type="Animation" id="Animation_gymyn"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("6_f1ek2")]
+}
+
+[sub_resource type="Animation" id="Animation_tx1dd"]
+resource_name = "Run"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.201047, 0.402094, 0.60314),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("3_x3wgy"), ExtResource("4_3smsa"), ExtResource("5_8erm5"), ExtResource("6_f1ek2")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pu2lt"]
+_data = {
+&"RESET": SubResource("Animation_gymyn"),
+&"Run": SubResource("Animation_tx1dd")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3smsa"]
+size = Vector2(49, 48)
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_cvnsp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(5.5, 7)
+shape = SubResource("RectangleShape2D_v0iea")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("6_f1ek2")
+
+[node name="particles" type="GPUParticles2D" parent="."]
+position = Vector2(-10, 15)
+emitting = false
+amount = 75
+lifetime = 0.4
+explosiveness = 0.35
+process_material = SubResource("ParticleProcessMaterial_cvnsp")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_pu2lt")
+}
+
+[node name="Destructable2D" type="Area2D" parent="."]
+script = ExtResource("7_3smsa")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Destructable2D"]
+position = Vector2(5.5, 7)
+shape = SubResource("RectangleShape2D_3smsa")
+
+[node name="DamageSound" type="AudioStreamPlayer2D" parent="Destructable2D"]
+stream = ExtResource("7_f1ek2")
+
+[node name="Collector2D" type="Area2D" parent="."]
+script = ExtResource("7_8erm5")
+collectable_identifiers = Array[String](["gem"])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collector2D"]
+position = Vector2(5.5, 7)
+shape = SubResource("RectangleShape2D_3smsa")
+
+[node name="FlapSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("8_8erm5")
+bus = &"Sfx"
+
+[node name="PickUpGem" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("10_tx1dd")
+volume_db = -10.0
+bus = &"Music"

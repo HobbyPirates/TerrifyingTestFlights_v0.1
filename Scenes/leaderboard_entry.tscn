@@ -1,0 +1,73 @@
+[gd_scene load_steps=7 format=3 uid="uid://desjdanxbagkl"]
+
+[ext_resource type="Script" uid="uid://dswomnh1f7548" path="res://Scripts/leaderboard_entry_ui.gd" id="1_hxgdq"]
+[ext_resource type="FontFile" uid="uid://cyuto0e5ypysx" path="res://CherryBombOne-Regular.ttf" id="2_hx0bj"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ccoox"]
+font = ExtResource("2_hx0bj")
+font_size = 24
+font_color = Color(0, 0.529412, 1, 0.988235)
+outline_size = 3
+outline_color = Color(0.10748, 0.10748, 0.10748, 1)
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(1, 2)
+
+[sub_resource type="LabelSettings" id="LabelSettings_rvgbe"]
+font = ExtResource("2_hx0bj")
+font_size = 24
+font_color = Color(0, 0.529412, 1, 0.988235)
+outline_size = 3
+outline_color = Color(0.10748, 0.10748, 0.10748, 1)
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(1, 2)
+
+[sub_resource type="LabelSettings" id="LabelSettings_5h54n"]
+font = ExtResource("2_hx0bj")
+font_size = 24
+font_color = Color(0, 0.529412, 1, 0.988235)
+outline_size = 3
+outline_color = Color(0.10748, 0.10748, 0.10748, 1)
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(1, 2)
+
+[sub_resource type="LabelSettings" id="LabelSettings_sl6tq"]
+font = ExtResource("2_hx0bj")
+font_size = 24
+font_color = Color(0, 0.529412, 1, 0.988235)
+outline_size = 3
+outline_color = Color(0.10748, 0.10748, 0.10748, 1)
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(1, 2)
+
+[node name="LeaderboardEntryUI" type="HBoxContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hxgdq")
+
+[node name="order_lab" type="Label" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "1."
+label_settings = SubResource("LabelSettings_ccoox")
+
+[node name="distance_lab" type="Label" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "9999m"
+label_settings = SubResource("LabelSettings_rvgbe")
+
+[node name="name_lab" type="Label" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "YorName"
+label_settings = SubResource("LabelSettings_5h54n")
+
+[node name="date_lab" type="Label" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "2025.01.01"
+label_settings = SubResource("LabelSettings_sl6tq")
+horizontal_alignment = 2
